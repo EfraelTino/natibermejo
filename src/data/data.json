@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "title": "Fully Renovated Home",
+    "location": "North Miami (33168)",
+    "price": "US$ 565,000",
+    "beds": 3,
+    "baths": 2,
+    "sqft": "1,884",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/09/Imagen-de-WhatsApp-2025-08-29-a-las-14.14.01_b8aa378f.jpg",
+    "tag": "Renovated",
+    "country": "usa",
+    "priceRange": "500k-1m"
+  },
+  {
+    "id": 2,
+    "title": "Modern Renovated Home",
+    "location": "North Miami Beach",
+    "price": "US$ 579,900",
+    "beds": 4,
+    "baths": 2,
+    "sqft": "1,300",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/09/Imagen-de-WhatsApp-2025-08-29-a-las-13.44.57_8afadf96.jpg",
+    "tag": "Great Deal",
+    "country": "usa",
+    "priceRange": "500k-1m"
+  },
+  {
+    "id": 3,
+    "title": "Remodeled Home with Guest Studio",
+    "location": "Miami (33168)",
+    "price": "US$ 599,000",
+    "beds": 3,
+    "baths": 2,
+    "sqft": "1,287",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/09/Imagen-de-WhatsApp-2025-08-29-a-las-14.01.45_93614a5f.jpg",
+    "tag": "Guest Studio",
+    "country": "usa",
+    "priceRange": "500k-1m"
+  },
+  {
+    "id": 4,
+    "title": "Remodeled Home in La Paloma",
+    "location": "North Miami (33161)",
+    "price": "US$ 549,900",
+    "beds": 3,
+    "baths": 2,
+    "sqft": "1,155",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/09/Imagen-de-WhatsApp-2025-08-29-a-las-11.23.40_e3af636c.jpg",
+    "tag": "Remodeled",
+    "country": "usa",
+    "priceRange": "500k-1m"
+  },
+  {
+    "id": 5,
+    "title": "Prime Opportunity in Ives Estates",
+    "location": "Ives Estates, FL 33179",
+    "price": "US$ 650,000",
+    "beds": 3,
+    "baths": 2,
+    "sqft": "1,673",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/09/Imagen-de-WhatsApp-2025-08-28-a-las-15.14.26_6d91a222.jpg",
+    "tag": "Featured",
+    "country": "usa",
+    "priceRange": "500k-1m"
+  },
+  {
+    "id": 6,
+    "title": "Luxury Estate for Sale",
+    "location": "Miami, FL",
+    "price": "US$ 5,999,999",
+    "beds": 5,
+    "baths": 5,
+    "sqft": "8,067",
+    "image": "https://natibermejorealtor.com/wp-content/uploads/2025/08/86c84c47-de70-4f92-854a-75cca1038f34-1.jpeg",
+    "tag": "Luxury Listing",
+    "country": "usa",
+    "priceRange": "more-5m"
+  }
+]

@@ -1,22 +1,42 @@
+---
+import '@/styles/global.css'
+import '@fontsource-variable/playfair-display';
+
+const { title } = Astro.props;
+
+// Definimos los datos para redes sociales (hardcoded como pediste)
+const socialTitle = "Nati Bermejo | Miami Real Estate Advisor";
+const socialDescription = "Private, strategic guidance for buying, renting and investing in Miami. Request a Private Evaluation.";
+const socialImage = "https://beta.natibermejorealtor.com/og-image.webp"; // Asegúrate de que la imagen esté en la carpeta public
+const siteUrl = "https://natibermejorealtor.com";
+---
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href="/og-image.webp" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<title>{title ? title : 'Home'} | Nati Bermejo Realtor</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:title" content={socialTitle} />
+		<meta property="og:description" content={socialDescription} />
+		<meta property="og:image" content={socialImage} />
+		
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="twitter:domain" content="natibermejorealtor.com" />
+		<meta property="twitter:url" content={siteUrl} />
+		<meta name="twitter:title" content={socialTitle} />
+		<meta name="twitter:description" content={socialDescription} />
+		<meta name="twitter:image" content={socialImage} />
 	</head>
-	<body>
+	<body class="bg-[#0F1E32]">
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

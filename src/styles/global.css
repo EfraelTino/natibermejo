@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* 1. Declara tus fuentes locales */
+@font-face {
+  font-family: "PolySans1";
+  src: url("/fonts/polysans-neutral.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PolySans2";
+  src: url("/fonts/polysans-slim.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* 1. Definimos el Color Principal */
+  /* Al llamarlo --color-primary, Tailwind crea: text-primary, bg-primary, border-primary, 0a0a50, 090376, 0F1E32 */
+  --color-primary: #0F1E32;
+  --color-primary-secondary: #1A2C3D;
+
+  /* 2. Definimos los colores individuales del degradado (opcional, pero útil) */
+  --color-rose-dark: #b8886e;
+  --color-rose-light: #b8886e;
+
+  /* 3. Definimos el Degradado como una imagen de fondo */
+  /* Al usar --background-image-*, Tailwind crea: bg-brand-gradient */
+  --background-image-brand-gradient: linear-gradient(262deg, #B76D79 0%, #DCA4A2 100%);
+
+  /* Bonus: Definimos las fuentes aquí también para mantener todo junto */
+  --font-serif: 'Playfair Display Variable', serif;
+  --font-sans: "PolySans1", sans-serif;
+}
+html{
+  scroll-behavior: smooth !important;
+}
+/* Estilos base globales */
+body {
+  font-family: var(--font-sans);
+  @apply text-primary; /* Usamos tus colores por defecto */
+
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}

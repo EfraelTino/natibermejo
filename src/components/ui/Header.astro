@@ -1,0 +1,167 @@
+---
+import Image from "astro/components/Image.astro";
+import { ChevronRight } from "lucide-astro";
+
+const menuItems = [
+  { text: "Home", url: "/" },
+  { text: "About", url: "/#about" },
+  { text: "Properties", url: "/#properties" },
+  { text: "Private Evaluation", url: "/#private-evaluation" },
+  { text: "Contact", url: "/contact" },
+];
+
+// URLs de las imágenes para facilitar el cambio
+const LOGO_ORIGINAL = "https://natibermejorealtor.com/wp-content/uploads/2025/12/unnamed-2.jpg";
+---
+
+<header class="relative w-full bg-white">
+  <div 
+    class="flex relative z-50 justify-between items-center py-3 px-8 max-w-7xl mx-auto"
+    id="header-container"
+  >
+    <a
+      href="/"
+      class="flex justify-start w-full items-center leading-none group select-none"
+    >
+      <Image
+        id="header-logo"
+        src={LOGO_ORIGINAL}
+        width={815}
+        height={600}
+        alt={"Logo Nati Bermejo"}
+        class={"w-1/3 md:w-1/6 transition-opacity duration-300"} 
+      />
+    </a>
+
+    <div class="hidden md:flex items-center justify-end gap-8 w-full">
+      <nav class="flex gap-8 text-primary font-medium text-sm items-center">
+        {
+          menuItems.map((item) => (
+            <a href={item.url} class="hover:text-rose-dark transition-colors text-base">
+              {item.text}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href="https://wa.link/kpasid"
+        target="_blank"
+        class="flex items-center justify-center gap-2 bg-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 font-medium group hover:bg-[#1f1f1f] px-5 py-2 ring-1 ring-white/5 rounded-xl shadow-[inset_0px_2px_0px_0px_rgba(255,255,255,0.15)] text-base text-white transition-all"
+      >
+        Contact
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-3.5 w-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <button
+      class="flex items-center justify-center flex-col md:hidden focus:outline-none space-y-2 group h-10 relative w-6"
+      aria-label="Menu"
+      id="buttonClose"
+    >
+      <span
+        class="transition-all duration-300 rounded-full bg-black h-0.5 line origin-center w-6"
+      ></span>
+      <span
+        class="transition-all duration-300 rounded-full bg-black h-0.5 line origin-center w-6"
+      ></span>
+    </button>
+  </div>
+
+  <div
+    id="mobileMenu"
+    class="fixed md:hidden z-10 top-0 left-0 right-0 bg-primary min-h-[100dvh] px-6 transition-transform duration-300 -translate-y-full pt-28"
+  >
+    <div class="flex flex-col space-y-5 text-sm font-medium text-gray-700">
+      {
+        menuItems.map((item) => (
+          <a
+            href={item.url}
+            class="text-white text-lg font-medium border-b border-b-slate-300/20 py-3 flex items-center justify-between"
+          >
+            {item.text}
+            <ChevronRight class="text-white/70" />
+          </a>
+        ))
+      }
+    </div>
+    <div class="pt-8 border-t border-white/10 mt-4">
+      <a
+        href="https://wa.link/kpasid"
+        target="_blank"
+        class="flex items-center justify-center gap-2 bg-white cursor-pointer font-medium group hover:bg-gray-100 px-5 py-3 rounded-xl shadow-lg text-lg text-primary transition-all w-full"
+      >
+        Contact
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-3.5 w-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const menuButton = document.getElementById("buttonClose");
+  const mobileMenu = document.getElementById("mobileMenu");
+  // const logoImage = document.getElementById("header-logo"); // No se está usando en este fragmento
+  const lines = menuButton?.querySelectorAll("span");
+
+  let isMenuOpen = false;
+
+  menuButton?.addEventListener("click", () => {
+    isMenuOpen = !isMenuOpen;
+
+    if (isMenuOpen) {
+      // --- ABRIR MENÚ ---
+      mobileMenu?.classList.remove("-translate-y-full");
+      document.body.style.overflow = "hidden";
+
+      // CAMBIO DE COLOR: Quitar negro, poner blanco
+      lines?.forEach((line) => {
+        line.classList.remove("bg-black"); 
+        line.classList.add("bg-white");
+      });
+       
+      // Animación de la X
+      lines?.[0]?.classList.add("rotate-45", "translate-y-[7px]");
+      lines?.[1]?.classList.add("-rotate-45", "-translate-y-[2px]");
+
+    } else {
+      // --- CERRAR MENÚ ---
+      mobileMenu?.classList.add("-translate-y-full");
+      document.body.style.overflow = "";
+
+      // CAMBIO DE COLOR: Quitar blanco, volver a negro
+      lines?.forEach((line) => {
+        line.classList.remove("bg-white");
+        line.classList.add("bg-black");
+      });
+
+      // Restaurar líneas paralelas
+      lines?.[0]?.classList.remove("rotate-45", "translate-y-[7px]");
+      lines?.[1]?.classList.remove("-rotate-45", "-translate-y-[2px]");
+    }
+  });
+</script>

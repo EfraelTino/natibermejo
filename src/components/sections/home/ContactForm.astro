@@ -1,0 +1,217 @@
+---
+import { Mail, Instagram, Linkedin } from "lucide-astro";
+---
+
+<section
+  id="contact"
+  class="relative w-full py-20 lg:py-24 flex items-center overflow-hidden"
+>
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?q=80&w=1920&auto=format&fit=crop"
+      alt="Miami Skyline Night"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-[#0F1E32]/50 mix-blend-multiply"></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#0F1E32] via-[#0F1E32]/80 to-transparent"
+    >
+    </div>
+  </div>
+
+  <div
+    class="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+  >
+    <div class="max-w-xl">
+      <h2
+        class="text-white text-4xl md:text-5xl font-light mb-4 tracking-wide leading-tight"
+      >
+        Real Estate Advisor <br />
+        <span class="font-semibold">Florida</span>
+      </h2>
+
+      <p
+        class="text-gray-300 text-lg md:text-xl font-light mb-8 tracking-wider border-l-2 border-[#b8886e] pl-4"
+      >
+        Backed by Avanti Way
+      </p>
+
+      <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+        Complete the evaluation form to receive a personalized analysis of
+        investment opportunities or living options tailored to your goals.
+      </p>
+    </div>
+
+    <div class="w-full max-w-md lg:ml-auto">
+      <div
+        class="bg-[#0F1E32]/60 backdrop-blur-lg border border-white/10 p-8 rounded-xl shadow-2xl"
+      >
+        <form id="evaluation-form" class="space-y-4">
+          <div>
+            <label
+              class="block text-xs uppercase tracking-wider text-gray-400 mb-1"
+              >Objective</label
+            >
+            <select
+              required
+              name="objective"
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            >
+              <option value="" disabled selected>Select an option</option>
+              <option value="living">Living</option>
+              <option value="investment">Investment</option>
+              <option value="exploring">Exploring options</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              class="block text-xs uppercase tracking-wider text-gray-400 mb-1"
+              >Estimated Budget</label
+            >
+            <select
+              required
+              name="budget"
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            >
+              <option value="" disabled selected>Select range</option>
+              <option value="under-350k">Under $350K</option>
+              <option value="350k-600k">$350K – $600K</option>
+              <option value="600k-1m">$600K – $1M</option>
+              <option value="1m-plus">$1M+</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              class="block text-xs uppercase tracking-wider text-gray-400 mb-1"
+              >Timeline</label
+            >
+            <select
+              required
+              name="timeline"
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            >
+              <option value="" disabled selected>Timeframe</option>
+              <option value="immediate">Immediate</option>
+              <option value="3-6-months">3–6 months</option>
+              <option value="6-12-months">6–12 months</option>
+              <option value="exploring">Just exploring</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              class="block text-xs uppercase tracking-wider text-gray-400 mb-1"
+              >Current Location</label
+            >
+            <select
+              required
+              name="location"
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            >
+              <option value="" disabled selected>Select location</option>
+              <option value="usa">United States</option>
+              <option value="international">International</option>
+            </select>
+          </div>
+
+          <div>
+            <input
+              type="text"
+              name="name"
+              placeholder="Full Name *"
+              required
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            />
+          </div>
+
+          <div class="pb-2">
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address *"
+              required
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            />
+          </div>
+          <div class="pb-2">
+            <input
+              type="number"
+              name="phone"
+              placeholder="Phone number *"
+              required
+              class="w-full pl-4 pr-14 py-2.5 rounded-xl bg-gray-50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full cursor-pointer bg-[#b8886e] hover:bg-[#b8886e]/90 text-[#0a0a50] font-bold text-sm uppercase tracking-widest py-2.5 rounded-xl hover:text-white transition-all duration-300 shadow-lg mt-2"
+          >
+            Submit Evaluation
+          </button>
+        </form>
+
+        <div
+          id="success-message"
+          class="hidden flex-col items-center justify-center text-center h-full py-10 space-y-4"
+        >
+          <div
+            class="w-16 h-16 rounded-full bg-[#0F1E32]/20 flex items-center justify-center mb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-8 h-8 text-[#DCA4A2]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              ><polyline points="20 6 9 17 4 12"></polyline></svg
+            >
+          </div>
+          <h3 class="text-white text-2xl font-light">Thank you.</h3>
+          <p class="text-gray-300">
+            Your evaluation has been received.<br />I will review the
+            information personally.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("evaluation-form");
+    const successMsg = document.getElementById("success-message");
+
+    if (form && successMsg) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // Transición UI
+        form.style.display = "none";
+        successMsg.classList.remove("hidden");
+        successMsg.classList.add("flex");
+      });
+    }
+  });
+</script>
+
+<style>
+  /* Icono SVG para los selects */
+  select {
+    /* ESTA LÍNEA ES LA SOLUCIÓN: Quita la flecha nativa del navegador */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* Tu configuración del icono Rose */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23b8886e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 1rem center; /* Ajusté un poco el padding a la derecha */
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+</style>

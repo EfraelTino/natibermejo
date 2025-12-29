@@ -1,0 +1,102 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/ui/Header.astro';
+import Footer from '@/components/ui/Footer.astro';
+---
+
+<Layout title="Contact | Nati Bermejo Realtor">
+  <Header />
+
+  <main class="min-h-[70vh] flex items-center justify-center bg-white pt-32 pb-20 px-4">
+    <div class="w-full max-w-xl mx-auto">
+      
+      <div class="text-center mb-10">
+        <h1 class="font-serif text-5xl text-[#0a0a50] mb-6">Contact</h1>
+        
+        <div class="w-16 h-[1px] bg-[#0a0a50] mx-auto opacity-30 mb-8"></div>
+
+        <div class="space-y-4 text-gray-500 font-light leading-relaxed">
+          <p>
+            Use this space to share basic details or ask a general question.
+          </p>
+          <p>
+            If you’re interested in buying, renting, or investing, please use the 
+            <a href="/private-evaluation" class="text-[#0a0a50] font-medium border-b border-[#0a0a50]/30 hover:border-[#0a0a50] transition-colors">
+              Private Evaluation
+            </a> 
+            to receive structured guidance.
+          </p>
+        </div>
+      </div>
+
+      <form 
+        action="https://formspree.io/f/TU_ID_DE_FORMSPREE" 
+        method="POST" 
+        class="space-y-8 mt-12"
+      >
+        <div class="group relative">
+          <input 
+            type="text" 
+            name="name" 
+            id="name" 
+            required 
+            placeholder=" "
+            class="peer w-full border-b border-gray-300 bg-transparent py-3 text-[#0a0a50] placeholder-transparent focus:border-[#0a0a50] focus:outline-none transition-colors"
+          />
+          <label 
+            for="name" 
+            class="absolute left-0 -top-3.5 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#0a0a50]"
+          >
+            Name
+          </label>
+        </div>
+
+        <div class="group relative">
+          <input 
+            type="email" 
+            name="email" 
+            id="email" 
+            required 
+            placeholder=" "
+            class="peer w-full border-b border-gray-300 bg-transparent py-3 text-[#0a0a50] placeholder-transparent focus:border-[#0a0a50] focus:outline-none transition-colors"
+          />
+          <label 
+            for="email" 
+            class="absolute left-0 -top-3.5 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#0a0a50]"
+          >
+            Email
+          </label>
+        </div>
+
+        <div class="group relative">
+          <textarea 
+            name="message" 
+            id="message" 
+            rows="4" 
+            required 
+            placeholder=" "
+            class="peer w-full border-b border-gray-300 bg-transparent py-3 text-[#0a0a50] placeholder-transparent focus:border-[#0a0a50] focus:outline-none resize-none transition-colors"
+          ></textarea>
+          <label 
+            for="message" 
+            class="absolute left-0 -top-3.5 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#0a0a50]"
+          >
+            Message
+          </label>
+        </div>
+
+        <div class="pt-6 text-center">
+          <button 
+            type="submit" 
+            class="bg-primary text-white px-10 py-3 uppercase tracking-[0.2em] text-xs font-bold hover:bg-primary/80 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+          >
+            Send Message
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
